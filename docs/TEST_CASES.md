@@ -4,6 +4,18 @@ Record each test as Pass or Fail with date and, for failures, a screenshot.
 Before testing, prepare one registered mother, one unregistered number, one CHP,
 and one verified and one unverified driver.
 
+## Results, December 24, 2026
+
+34 automated tests pass (`npm test`), on the local store and on the Firestore emulator. A browser run
+of the full demo also passed: registration, RED alert in 5 to 6 seconds, driver, simulated payment, offline note, arrival.
+
+| Tests | Result |
+| --- | --- |
+| U01-U20, S01-S11, D01-D11, P01-P04 | Pass, automated, with simulated SMS and payments |
+| P05 Screenshots and logs | Pending: check the final video |
+| P06 Kiswahili review | Pending: [review sheet](REVIEW_KISWAHILI.md) |
+| Repeat on Africa's Talking and Daraja sandboxes | Pending: accounts needed |
+
 ## USSD tests
 
 | ID | Scenario | Inputs | Expected result |

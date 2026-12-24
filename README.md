@@ -1,61 +1,67 @@
 # MamaLink
 
-MamaLink is a hackathon prototype to help pregnant women in underserved areas of
-Kenya report symptoms by USSD or SMS, help Community Health Promoters (CHPs)
-prioritize follow-up, and reduce transport barriers for urgent referrals.
+MamaLink helps pregnant women in underserved areas of Kenya report danger signs from any phone, by
+USSD or SMS. Their Community Health Promoter (CHP) sees who needs help first and can arrange
+emergency transport.
 
-**Project status:** Phase 2 design prototype complete. Live backend and
-integrations begin in Phase 3, scheduled for December 2, 2026.
+**Status:** working hackathon prototype with fictional data. Triage rules are not clinically
+validated and the Kiswahili is a draft. Not for real patients.
 
-## Demo path
-
-1. A mother registers by USSD and consents to the use of her information.
-2. She reports a symptom by USSD or SMS and receives a safety-focused response.
-3. Her CHP sees the report on a risk-ranked worklist.
-4. For a RED report, a transport request can be sent through the Daraja sandbox.
-
-The attached design references describe the planned CHP sign-in, worklist, mother
-detail, transport status, and offline states. They are design targets, not
-implemented features.
-
-## Planned stack
-
-- Next.js and TypeScript for the dashboard and callback API
-- Firebase Authentication and Cloud Firestore
-- Africa's Talking sandbox for USSD and SMS
-- Safaricom Daraja sandbox for business-to-customer transport payments
-- Vercel for hosting; ngrok for local callback testing
-
-No accounts, credentials, integrations, or application code have been set up yet.
-Use fictional data only in the prototype. Never commit secrets or real patient
-information.
-
-## Safety and privacy
-
-MamaLink is decision support, not diagnosis. Triage rules are based on the
-project's WHO-derived research notes, have not been clinically validated, and
-must be reviewed by a clinician before any real-world use. Safety messages must
-direct people to a health facility and emergency services. The prototype must
-collect consent, minimize health data, restrict CHP access to assigned mothers,
-and keep driver messages free of mothers' names and symptoms.
-
-## Project documents
-
-- [Project brief, MVP decisions, and research notes](docs/PROJECT_BRIEF.md)
-- [Dated plan and Phase 1 checklist](docs/PROJECT_PLAN.md)
-
-## Local setup
+## Try it
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. The dashboard is an interactive fictional-data
-prototype for the sign-in, worklist, mother detail, transport, and offline
-screens. It does not yet authenticate, call Firebase, or send SMS/payments.
+Needs Node.js 22.18 or newer. No accounts are needed; SMS and payments are simulated.
 
-## Phase 2 documents
+1. Open http://localhost:3000/simulator, choose **New mother**, and dial. Register, then text `damu inatoka`.
+2. Open http://localhost:3000 beside it. Sign in with `0700000001`, PIN `2468`.
+3. Open the RED alert and request transport. In the simulator, switch to **Otieno** and reply `NDIO` and the code.
 
-- [Design freeze and architecture](docs/PHASE_2_DESIGN.md)
-- [Manual USSD, SMS, downstream, and privacy test matrix](docs/TEST_CASES.md)
+## What it does
+
+- USSD registration with consent, symptom reports, language choice and help, in Kiswahili and English
+- SMS symptom reports with simple typo handling
+- Fixed triage rules that over-alert on purpose; every reply gives facility and 999/112 advice
+- A risk-ranked CHP list that updates within seconds, with notes that work offline
+- Transport offers to verified drivers, one voucher per RED case, payment status, and an audit trail
+
+## How it works
+
+```mermaid
+flowchart LR
+    M[Mother: any phone] -->|USSD or SMS| AT[Africa's Talking sandbox]
+    SIM[Built-in simulator] --> API
+    AT --> API[Next.js API]
+    API --> TRIAGE[Triage rules] --> DB[(Firestore, or a local file)]
+    DB --> DASH[CHP dashboard]
+    API -->|SMS| CHP[CHP and drivers]
+    API --> PAY[Daraja sandbox]
+```
+
+| Path | Contents |
+| --- | --- |
+| `lib/triage.ts` | Danger signs and risk rules |
+| `lib/messages.ts` | Every USSD and SMS text |
+| `lib/service.ts` | Cases, vouchers and CHP actions |
+| `lib/ussd.ts`, `lib/sms.ts` | Phone conversations |
+| `app/` | Dashboard, simulator and API routes |
+
+## Tests
+
+`npm test` runs 34 tests on the flows in the [test matrix](docs/TEST_CASES.md). `npm run build` checks types and builds.
+
+## Safety and privacy
+
+MamaLink supports decisions; it does not diagnose. Nothing is stored without consent. Phone numbers
+of mothers are encrypted, CHPs reach only their assigned mothers, drivers never see a name or
+symptom, and texting ACHA or STOP erases the name and number. To work offline, the dashboard keeps the CHP's list on
+their phone until they sign out. A real pilot would need clinical, legal and data-protection review.
+
+## Documents
+
+[Setup](docs/SETUP.md) · [Plan](docs/PROJECT_PLAN.md) · [Brief](docs/PROJECT_BRIEF.md) ·
+[Design](docs/PHASE_2_DESIGN.md) · [Clinical review](docs/REVIEW_CLINICIAN.md) ·
+[Kiswahili review](docs/REVIEW_KISWAHILI.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Submission draft](docs/SUBMISSION.md)

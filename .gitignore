@@ -22,3 +22,8 @@ yarn-debug.log*
 pnpm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Local demo data and generated files
+.data/
+*.tsbuildinfo
+firestore-debug.log
