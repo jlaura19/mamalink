@@ -1,6 +1,5 @@
 # Submission draft
 
-Edit this into your own words. Fill in every [bracket] and remove any claim that is not true on the day.
 
 **Name:** MamaLink
 **Tagline:** Any phone can call for help: danger-sign alerts and emergency transport for pregnant women in Kenya.
@@ -18,7 +17,7 @@ danger sign by USSD or SMS, she gets clear safety advice, and her Community Heal
 her at the top of a live list. In an emergency, verified local drivers are offered the trip and
 paid by M-Pesa ([simulated / sandbox] in this prototype).
 
-## How we built it
+## How I built it
 
 Next.js and TypeScript, Cloud Firestore, Africa's Talking for USSD and SMS, and Daraja for payments
 [remove any that are not connected]. Triage uses fixed rules, not AI, so a clinician can check
@@ -36,12 +35,12 @@ every one. [State the AI coding tools you used if the rules ask.]
 The whole path works, from a USSD registration to a closed case, including without a connection
 for the health worker. 34 automated tests cover the flows, privacy and failure cases.
 
-## What we learned
+## What I learned
 
-[Your interviews, reviews and own lessons.]
+
 
 ## Limits and what's next
 
-Fictional data only. The rules are [not yet clinically validated / reviewed by a ...]. Kiswahili is
-[a draft / reviewed by a ...]. Next: clinical validation, a data-protection review, and a pilot with
+Fictional data only.
+Next: clinical validation, a data-protection review, and a pilot with
 health promoters that complements eCHIS.
